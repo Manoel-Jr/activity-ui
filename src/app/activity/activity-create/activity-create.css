@@ -1,0 +1,46 @@
+html, body{
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.page-container{
+  height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 25px;
+}
+
+.form-container{
+  width: 500px;
+}
+
+
+.title{
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.form{
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width{
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+textarea{
+  resize: none;
+  min-height: 60px;
+}
+
+.buttons{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}

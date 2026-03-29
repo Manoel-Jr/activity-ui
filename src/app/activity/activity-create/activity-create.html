@@ -1,0 +1,97 @@
+<div class="page-container">
+
+  <div class="form-container">
+
+    <h2 class="title">
+      Nova Atividade
+    </h2>
+
+    <form #form="ngForm" class="form">
+
+      <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Nome</mat-label>
+
+        <input
+          matInput
+          [(ngModel)]="activity.name"
+          name="name"
+          required
+          #name="ngModel">
+
+        <mat-error *ngIf="name.invalid && name.touched">
+          Nome é obrigatório
+        </mat-error>
+
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Data de início</mat-label>
+
+        <input
+          matInput
+          [matDatepicker]="picker"
+          [(ngModel)]="activity.executionDate"
+          name="executionDate"
+          required
+          #executionDate="ngModel">
+
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+
+        <mat-datepicker #picker></mat-datepicker>
+
+        <mat-error *ngIf="executionDate.invalid && executionDate.touched">
+          Data é obrigatória
+        </mat-error>
+
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Descrição</mat-label>
+
+        <textarea
+          matInput
+          rows="3"
+          [(ngModel)]="activity.description"
+          name="description"
+          required
+          #description="ngModel">
+        </textarea>
+
+        <mat-error *ngIf="description.invalid && description.touched">
+          Descrição é obrigatória
+        </mat-error>
+
+      </mat-form-field>
+
+
+      <div class="buttons">
+
+        <button
+          mat-stroked-button
+          color="warn"
+          type="button"
+          (click)="cancel()">
+          Cancelar
+        </button>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          (click)="createActivity()"
+          [disabled]="form.invalid">
+          Salvar
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
